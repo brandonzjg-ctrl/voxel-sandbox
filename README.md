@@ -37,7 +37,16 @@ A Minecraft-style voxel world in a single HTML file. Three.js is vendored in `li
 - **A 10-stage heart & the ECG Monitor** — shock, lightning, a gut infection or a weak heart can tip your heart into a rhythm disorder: tachycardia → bigeminy → atrial flutter → AFib → AV fusion → ventricular tachycardia → VFib → unstable VT → PEA → flatline. Rest, a Medkit, a bed or the ECG Monitor (right-click to read your heart, stand still to stabilize) can bring it back. The monitor draws the ECG-sandbox waveform engine: real P-QRS-T complexes and 13 rhythms, from sinus and bradycardia to coarse and fine VFib and asystole.
 - **Creative mode** — M: no mob damage, 1e39 of everything.
 
+## Single-file build
+
+`voxel-sandbox.html` is the whole game in one portable file — Three.js is inlined, so it runs on its own with no folder around it. Rebuild after editing `index.html` or `lib/three.min.js`:
+
+```bash
+python3 make-standalone.py
+```
+
 ## Files
 
-- `index.html` — the whole game (HTML + CSS + JS).
+- `index.html` — the whole game (HTML + CSS + JS) + `lib/three.min.js`.
 - `lib/three.min.js` — Three.js UMD build, vendored.
+- `make-standalone.py` — builds `voxel-sandbox.html` (index.html with Three.js inlined).
