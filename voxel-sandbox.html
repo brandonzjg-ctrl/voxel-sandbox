@@ -51,8 +51,6 @@
     font-size:12.5px; font-weight:600; cursor:pointer; backdrop-filter:blur(8px);
     font-family:inherit; }
   #topbtns button:hover { background:rgba(30,42,60,.92); color:#fff; }
-  #topbtns button.urgent { border-color:#ff9a5a; color:#ffe0b8; animation:pulseBtn 1s ease-in-out infinite; }
-  @keyframes pulseBtn { 0%,100% { box-shadow:0 0 0 0 rgba(255,120,60,0); } 50% { box-shadow:0 0 0 6px rgba(255,120,60,.30); } }
   #daybox { position:fixed; top:58px; right:14px; z-index:5; pointer-events:none;
     padding:6px 12px; border-radius:9px; background:rgba(10,15,24,.62);
     border:1px solid rgba(255,255,255,.14); color:#dbe4f0; font-size:12px;
@@ -141,8 +139,6 @@
   #thirstfill { background:linear-gradient(90deg,#2c7fc4,#56b8ee); }
   #stamfill { background:linear-gradient(90deg,#3c9a52,#7ed36a); }
   #greensfill { background:linear-gradient(90deg,#2f7a3c,#8ee06a); }
-  #bladderfill { background:linear-gradient(90deg,#c99a2e,#f5d04a); }
-  #bowelfill { background:linear-gradient(90deg,#6b4a2a,#b07d4a); }
   #lungsfill { background:linear-gradient(90deg,#2f8f9a,#7fe0ea); }
   #germsfill { background:linear-gradient(90deg,#3f7a2a,#9bd44a); }
   #bloodfill { background:linear-gradient(90deg,#8a1d1d,#d8443a); }
@@ -214,8 +210,6 @@
 <div id="topbtns">
   <button id="invbtn" title="Open / close the inventory (E or I)">Inventory</button>
   <button id="fsbtn" title="Toggle fullscreen (F)">Fullscreen</button>
-  <button id="peebtn" title="Pee (P) — empty the bladder">🚽 Pee</button>
-  <button id="poopbtn" title="Poop (O) — empty the bowels">💩 Poop</button>
 </div>
 <div id="crosshair"></div>
 <div id="blockname"></div>
@@ -228,8 +222,6 @@
   <div class="vit" id="vitthirst"><span class="vi">💧</span><div class="vbar"><div class="vfill" id="thirstfill"></div></div></div>
   <div class="vit" id="vitstam"><span class="vi">⚡</span><div class="vbar"><div class="vfill" id="stamfill"></div></div></div>
   <div class="vit" id="vitgreens"><span class="vi">🥬</span><div class="vbar"><div class="vfill" id="greensfill"></div></div></div>
-  <div class="vit" id="vitbladder"><span class="vi">🚽</span><div class="vbar"><div class="vfill" id="bladderfill"></div></div><span class="vk">P</span></div>
-  <div class="vit" id="vitbowel"><span class="vi">💩</span><div class="vbar"><div class="vfill" id="bowelfill"></div></div><span class="vk">O</span></div>
   <div class="vit" id="vitgerms" style="display:none"><span class="vi">🦠</span><div class="vbar"><div class="vfill" id="germsfill"></div></div></div>
   <div class="vit" id="vitlungs"><span class="vi">🫁</span><div class="vbar"><div class="vfill" id="lungsfill"></div></div></div>
   <div class="vit" id="vitblood" style="display:none"><span class="vi">🩸</span><div class="vbar"><div class="vfill" id="bloodfill"></div></div></div>
@@ -267,16 +259,14 @@
   <div class="row"><span>Sleep</span><span>Right-click a bed at night</span></div>
   <div class="row"><span>Eat / drink</span><span>Right-click food · empty hand in water</span></div>
   <div class="row"><span>Mushrooms</span><span>Real wild mushrooms grow in shady forest patches and sprout after rain. The brown <b>pine mushroom</b> (matsutake) is good eating (+3 hunger). The red, white-spotted <b>toadstool</b> (fly agaric) is poisonous — eating one costs a heart and loads you with 🦠 germs and cramps. Five forest types grow different trees: oak, pine, birch, dark and jungle — and the mushrooms follow: porcini under birch and pines, golden chanterelles under pines, rare morels in the dark woods.</span></div>
-  <div class="row"><span>Pee</span><span><kbd>P</kbd> (or the top-right 🚽 Pee button) — empty the 🚽 bladder (a yellow puddle marks the spot). Hold it too long and you wet yourself — soggy pants halve stamina recovery for a while. Your kidneys filter what you drink into pee over a few minutes — a drink shows up as a slowly rising bar, it doesn't fill you at once. A slow trickle keeps going even without drinking (full in ~5 min); melon and watermelon add the most.</span></div>
-  <div class="row"><span>Poop</span><span><kbd>O</kbd> (or the top-right 💩 Poop button) — empty the 💩 bowel (leaves a little pile). Solid food digests through the gut for ~40 s before it reaches the large intestine; melon and watermelon are mostly water so they barely add. When the bar turns red (≥ 85%) you can only hold it about 5 more seconds — sooner if you boost or have diarrhea — so you may poop yourself <b>before</b> the bar is full; a warning flashes "press O NOW!". Let it reach 100% and it happens at once. Filthy pants halve stamina recovery for a minute.</span></div>
-  <div class="row"><span>Villagers</span><span>Every village has a cast of four with a name, a job and a personality — brave ones fight the Cleanup Crew, curious ones wander further, lazy ones work slowly. They craft goods (wheat, ingots, torches, medkits…) and hold them; talk to one with an empty hand to take what they made. Night mobs are the <b>Cleanup Crew</b>: they hunt villagers as well as you. Villagers live by your body rules too: they eat, drink, get hungry and thirsty, their kidneys make pee (little yellow puddles) and their gut makes poop (little piles), and their heart rate &amp; breathing rise when they work, run or panic — a lightning shock can even upset their heart rhythm.</span></div>
+  <div class="row"><span>Villagers</span><span>Every village has a cast of four with a name, a job and a personality — brave ones fight the Cleanup Crew, curious ones wander further, lazy ones work slowly. They craft goods (wheat, ingots, torches, medkits…) and hold them; talk to one with an empty hand to take what they made. Night mobs are the <b>Cleanup Crew</b>: they hunt villagers as well as you. Villagers live by your body rules too: they eat, drink, get hungry and thirsty, and their heart rate &amp; breathing rise when they work, run or panic — a lightning shock can even upset their heart rhythm.</span></div>
   <div class="row"><span>Trade</span><span>Right-click a villager with an empty hand to open their stall — pay the left side, get the right side. <b>Farmer</b>: 1 emerald → 8 wheat, 2 pumpkin → 5 wheat, 4 wheat → 1 emerald · <b>Blacksmith</b>: 2 emerald → 1 iron ingot, 1 emerald → 6 coal, 2 raw iron → 1 emerald · <b>Librarian</b>: 1 emerald → 4 torches, 1 emerald → 6 sticks, 5 emerald → 1 ECG monitor · <b>Cleric</b>: 2 emerald → 1 medkit, 1 emerald → 3 melon · <b>Butcher</b>: 1 emerald → 4 pumpkin / potato / tomato · <b>Mason</b>: 1 emerald → 12 brick, 1 emerald → 8 plaster, 16 stone → 1 emerald. Emeralds come from emerald ore (iron pickaxe).</span></div>
   <div class="row"><span>Torch</span><span>Craft coal over a stick → 4 torches. Place them to light the dark — the Cleanup Crew will not spawn within 14 blocks of you or 9 blocks of a spawn point.</span></div>
   <div class="row"><span>Boost</span><span><kbd>R</kbd> · burns stamina</span></div>
   <div class="row"><span>Blood</span><span>Every wound bleeds: mob hits (zombie bites, spider stings, arrows, blasts) cost blood at once and keep dripping for a while before clotting (a Medkit or a night's sleep stops the bleeding). Well fed and watered, blood slowly refills — food adds a little more. Under half (🩸 bar, red) your heart races to compensate: watch the ECG bpm climb. Under a quarter, every 4 s brings a small chance your heart can't keep up and fails into a rhythm disorder (weak hearts: likelier, and can jump to bigeminy).</span></div>
   <div class="row"><span>Heart</span><span>10 stages: tachy → bigeminy → aflutter → AFib → AV fusion (atria + ventricles contracting together — the QRS swallows the P and T waves) → VT → VFib… <b>Causes</b>: ⚡ lightning shock, starving, dehydration, drowning (an oxygen-starved heart stumbles), a bad 🦠 infection (myocarditis — vomiting can set it off), pushing a boost until your stamina is bone dry, and heavy blows to the chest (arrows, creeper blasts — commotio cordis). A weak heart makes every cause likelier and can go straight into VT/VFib.</span></div>
   <div class="row"><span>Lungs</span><span>Breathing is automatic — the rate follows your heart: ~12 breaths/min at rest, ~41/min at full sprint (the 🫁 number sits next to the heart rate on the ECG monitor). Your head underwater holds its breath: the 🫁 bar drains in ~30 s, then you drown. Surfacing refills it faster when you are breathing hard.</span></div>
-  <div class="row"><span>Water &amp; bacteria</span><span>Lake and river water is <b>untreated</b> — drinking straight from it (or from a Water Bottle filled there) can give you gut bacteria 🦠. They irritate your gut (the 💩 bowel fills much faster — diarrhea), drain your appetite, clear on their own in ~2–3 minutes, and a heavy dose (🦠 bar red) makes you vomit hearts away. To treat water: smelt Sand → Glass, craft an Empty Bottle (3 Glass), right-click at the water to fill it, then put the <b>Water Bottle</b> in a furnace → <b>Clean Water Bottle</b> (+6 thirst, always safe, gives the bottle back).</span></div>
+  <div class="row"><span>Water &amp; bacteria</span><span>Lake and river water is <b>untreated</b> — drinking straight from it (or from a Water Bottle filled there) can give you gut bacteria 🦠. They drain your appetite, clear on their own in ~2–3 minutes, and a heavy dose (🦠 bar red) makes you vomit hearts away. To treat water: smelt Sand → Glass, craft an Empty Bottle (3 Glass), right-click at the water to fill it, then put the <b>Water Bottle</b> in a furnace → <b>Clean Water Bottle</b> (+6 thirst, always safe, gives the bottle back).</span></div>
   <div class="row"><span>Fix the heart</span><span>Rest 8s / ECG 6s (st.1–2) · Medkit (st.1–5) · sleep</span></div>
   <div class="row"><span>Weak heart</span><span>Irregular beats + a rough diet (no 🥬 greens, empty bars) wear it down — max rate drops, shocks go worse. Fades in 2–3 days of rest, greens &amp; meals.</span></div>
   <div class="row"><span>Iron armor</span><span>Full set (4 pcs): reflects lightning! · each −1 dmg</span></div>
@@ -290,8 +280,8 @@
 </div>
 <div id="overlay">
   <h1>Minecraft</h1>
-  <p>Rivers, lakes, mountains, caves, forests, beaches and villages — an infinite world that keeps generating as you fly. Break blocks, build things, craft tools — then dig for coal, iron, diamond, emerald and netherite ore, fire up a furnace to smelt iron and netherite ingots and forge iron, diamond or netherite gear. Store loot in chests, and survive the night: monsters and exploding creepers roam after dark — craft shears, shear a sheep for wool without hurting it, then build a bed from three wool and three planks and sleep through the night to set your respawn point. Advance growing: peas climb and keep producing when picked, peanuts flower then bear at the base, blueberry bushes re-berry after every picking, and apple and orange saplings grow into real fruit trees whose canopies fruit again and again — wild fruit trees hide among the forest oaks. Craft pants from seven wool and right-click to wear them — press V for a third-person view of your own figure (it shows your pants and any iron armour), and the inventory (E) has a paper-doll of what you are wearing. When it rains, crimson and warped fungus sprouts across forest groves and withers away after a few days. Keep an eye on your body: the bars above your hearts track hunger, thirst, stamina, greens (🥬 — vegetables), bladder (🚽 — press P to pee; your kidneys filter drinks into pee over a few minutes) and bowel (💩 — food digests through the gut, press O to poop); hold either too long and you wet or mess yourself — and with the 💩 bar in the red you can lose control about 5 seconds later, before it's even full — eat crops to stay fed, right-click with an empty hand while standing in water to drink, and remember that boosting (R) burns stamina and makes you hungrier. An empty stomach or a dry throat slowly costs health, and can even upset your heart — as can near-drowning, a nasty gut infection, boosting until your stamina runs out, a heavy blow to the chest, or having too little blood — your wounds keep bleeding for a while and blood refills only slowly, so with too little of it your heart races to compensate and severe blood loss can tip it into failure. Rain now brings lightning: standing out in the open during a storm risks an electric shock, which can throw your heart into a rhythm disorder that deteriorates through ten stages — tachycardia (2× speed), bigeminy, atrial flutter, AFib, AV fusion (the atria and ventricles contract at the same instant, so the QRS swallows the P and T waves), ventricular tachycardia, then VFib, unstable VT and PEA toward the flatline. Stages 1–2 can be rested off (stand still 8 s, or stabilize with an ECG in 6 s); stages 3–6 need a Medkit or a bed (VT sometimes recovers on its own after 30 s); at stage 7 you collapse unconscious and nothing can save you. The higher you are above the plains, the likelier a bolt is to pick you, and wearing iron draws it more — but a full iron set (helmet, chestplate, leggings, boots) reflects bolts back entirely, and each worn piece softens hits by 1. Every metal thing you carry — iron or netherite ore, ingots, tools, shears — draws the bolt a little more: +5% per item, up to ×3. Craft an ECG Monitor (4 iron ingots + 1 stick): right-click it to read your heart's rhythm on screen, and stand still with it out to stabilize an irregular rhythm. Stand still for a few seconds to rest off an irregular rhythm, craft a Medkit (wool + iron ingot) and right-click it, or sleep in a bed to fix your heart. Till dirt with a hoe and farm crops: wheat, radish, pumpkin, watermelon, potato, carrot and tomato on farmland — and rice in shallow water. Press M (or the button above) for Creative mode: no mob can damage you, and every item exists at 1e39 — hunger, lightning and the heart still apply. Villages are alive: each has four named villagers with jobs and personalities who craft goods you can ask for — right-click one with an empty hand to open their trade stall (the Farmer sells wheat, the Blacksmith iron and coal, the Mason buys stone…). After dark the Cleanup Crew (night mobs) hunts villagers as well as you — craft torches (coal over a stick) and place them: the Cleanup Crew will not spawn near a torch. Your lungs breathe automatically and their rate follows your heart — slower asleep, faster when you run or sprint (watch the 🫁 breaths/min beside the heart rate); your head underwater holds its breath, draining the 🫁 oxygen bar in about 30 s before you drown. Lake and river water is untreated — drinking it straight (or from a bottle filled there) can give you gut bacteria (🦠): your bowels fill fast, your appetite drops and a heavy dose makes you vomit; smelt Sand into Glass, craft an Empty Bottle, fill it at the water, then smelt the Water Bottle in a furnace for Clean Water that is always safe. Villagers live by the same body rules: they get hungry and thirsty, their kidneys filter drinks into pee (a little yellow puddle) and their gut makes poop (a little pile), their heart rate and breathing rise when they work, run or panic, and a lightning shock can throw their heart into the same rhythm disorders. Every mob is more alive: hit one and a health bar appears over its head; villagers wear their trade's gear and a floating name tag, animals have hooves and wagging tails, skeletons carry quivers and pull their bowstrings, zombies chomp their jaws, a fusing creeper flashes white-hot — and they all blink, bob, glance at you and cast soft shadows.</p>
-  <div class="pill">Click to play · Version 38 · AV fusion — atria & ventricles at once · M: Creative</div>
+  <p>Rivers, lakes, mountains, caves, forests, beaches and villages — an infinite world that keeps generating as you fly. Break blocks, build things, craft tools — then dig for coal, iron, diamond, emerald and netherite ore, fire up a furnace to smelt iron and netherite ingots and forge iron, diamond or netherite gear. Store loot in chests, and survive the night: monsters and exploding creepers roam after dark — craft shears, shear a sheep for wool without hurting it, then build a bed from three wool and three planks and sleep through the night to set your respawn point. Advance growing: peas climb and keep producing when picked, peanuts flower then bear at the base, blueberry bushes re-berry after every picking, and apple and orange saplings grow into real fruit trees whose canopies fruit again and again — wild fruit trees hide among the forest oaks. Craft pants from seven wool and right-click to wear them — press V for a third-person view of your own figure (it shows your pants and any iron armour), and the inventory (E) has a paper-doll of what you are wearing. When it rains, crimson and warped fungus sprouts across forest groves and withers away after a few days. Keep an eye on your body: the bars above your hearts track hunger, thirst, stamina and greens (🥬 — vegetables) — eat crops to stay fed, right-click with an empty hand while standing in water to drink, and remember that boosting (R) burns stamina and makes you hungrier. An empty stomach or a dry throat slowly costs health, and can even upset your heart — as can near-drowning, a nasty gut infection, boosting until your stamina runs out, a heavy blow to the chest, or having too little blood — your wounds keep bleeding for a while and blood refills only slowly, so with too little of it your heart races to compensate and severe blood loss can tip it into failure. Rain now brings lightning: standing out in the open during a storm risks an electric shock, which can throw your heart into a rhythm disorder that deteriorates through ten stages — tachycardia (2× speed), bigeminy, atrial flutter, AFib, AV fusion (the atria and ventricles contract at the same instant, so the QRS swallows the P and T waves), ventricular tachycardia, then VFib, unstable VT and PEA toward the flatline. Stages 1–2 can be rested off (stand still 8 s, or stabilize with an ECG in 6 s); stages 3–6 need a Medkit or a bed (VT sometimes recovers on its own after 30 s); at stage 7 you collapse unconscious and nothing can save you. The higher you are above the plains, the likelier a bolt is to pick you, and wearing iron draws it more — but a full iron set (helmet, chestplate, leggings, boots) reflects bolts back entirely, and each worn piece softens hits by 1. Every metal thing you carry — iron or netherite ore, ingots, tools, shears — draws the bolt a little more: +5% per item, up to ×3. Craft an ECG Monitor (4 iron ingots + 1 stick): right-click it to read your heart's rhythm on screen, and stand still with it out to stabilize an irregular rhythm. Stand still for a few seconds to rest off an irregular rhythm, craft a Medkit (wool + iron ingot) and right-click it, or sleep in a bed to fix your heart. Till dirt with a hoe and farm crops: wheat, radish, pumpkin, watermelon, potato, carrot and tomato on farmland — and rice in shallow water. Press M (or the button above) for Creative mode: no mob can damage you, and every item exists at 1e39 — hunger, lightning and the heart still apply. Villages are alive: each has four named villagers with jobs and personalities who craft goods you can ask for — right-click one with an empty hand to open their trade stall (the Farmer sells wheat, the Blacksmith iron and coal, the Mason buys stone…). After dark the Cleanup Crew (night mobs) hunts villagers as well as you — craft torches (coal over a stick) and place them: the Cleanup Crew will not spawn near a torch. Your lungs breathe automatically and their rate follows your heart — slower asleep, faster when you run or sprint (watch the 🫁 breaths/min beside the heart rate); your head underwater holds its breath, draining the 🫁 oxygen bar in about 30 s before you drown. Lake and river water is untreated — drinking it straight (or from a bottle filled there) can give you gut bacteria (🦠): your appetite drops and a heavy dose makes you vomit; smelt Sand into Glass, craft an Empty Bottle, fill it at the water, then smelt the Water Bottle in a furnace for Clean Water that is always safe. Villagers live by the same body rules: they get hungry and thirsty, their heart rate and breathing rise when they work, run or panic, and a lightning shock can throw their heart into the same rhythm disorders. Every mob is more alive: hit one and a health bar appears over its head; villagers wear their trade's gear and a floating name tag, animals have hooves and wagging tails, skeletons carry quivers and pull their bowstrings, zombies chomp their jaws, a fusing creeper flashes white-hot — and they all blink, bob, glance at you and cast soft shadows.</p>
+  <div class="pill">Click to play · Version 39 · pee & poop removed · M: Creative</div>
   <button id="modebtn">Mode: Survival</button>
 </div>
 
@@ -2322,15 +2312,9 @@ let invulnUntil = 0, attackCooldown = 0, hurtRecent = -99, regenT = 0;
 /* bodily functions — hunger / thirst / stamina (0..VITAL_MAX) */
 const VITAL_MAX = 10;
 let hunger = VITAL_MAX, thirst = VITAL_MAX, stamina = VITAL_MAX;
-let bladder = 0, wetT = 0, puddleT = 0;      // bladder 0..VITAL_MAX; wetT = seconds soaked after an accident
-let kidney = 0;                              // fluid in the blood waiting for the kidneys to filter it into pee (points, takes a few minutes)
-let bladderWarn = false, bowelWarn = false;  // one-time on-screen "press P / press O" prompt each time a bar gets urgent
 let germs = 0, sickT = 0;                    // gut bacteria from untreated water (0..VITAL_MAX); sickT = vomit clock at high levels
 let blood = VITAL_MAX, bleedT = 0, lowBloodT = 0;    // blood volume 0..VITAL_MAX; bleedT = seconds a wound keeps bleeding; lowBloodT = severe-blood-loss clock
 let bloodWarn1 = false, bloodWarn2 = false;         // one-time prompts for low / severe blood loss
-let bowel = 0, digest = 0, messT = 0, poopT = 0;
-let slipT = 0, slipWarn = false;            // red-zone urgency: how long you've been holding a nearly-full bowel (early accident)
-const POOP_SLIP_AT = 8.5, POOP_SLIP_TIME = 5;   // bowel ≥ 8.5 (red bar) → ~5 s until you lose control (sooner if rushing / diarrhea)   // bowel 0..VITAL_MAX (waste ready in the large intestine), digest = food still transiting the gut, messT = seconds filthy after an accident
 let boostOn = false, starveT = 0, dehydT = 0, drinkT = -9;
 let boostSpent = false;                      // true once stamina is wrung dry by a boost (overexertion check, one shot per tank)
 /* the heart: normal → irregular (shock / dehydration) → arrest; rest, Medkit or sleep resets it */
@@ -2839,8 +2823,6 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape') { if (uiOpen) closeUI(); return; }
   if (e.code === 'KeyF') { toggleFullscreen(); return; }
   if (e.code === 'KeyV') { toggleView(); return; }
-  if (e.code === 'KeyP' || e.key === 'p' || e.key === 'P') { pee(); return; }
-  if (e.code === 'KeyO' || e.key === 'o' || e.key === 'O') { poop(); return; }
   if (e.code.startsWith('Digit')) {
     const n = +e.code.slice(5);            // 1..9
     const slot = n === 0 ? 8 : n - 1;
@@ -2870,8 +2852,6 @@ document.getElementById('invbtn').addEventListener('click', e => {   // mouse fa
   e.stopPropagation();
   if (uiOpen === 'inv') closeUI(); else if (!uiOpen) openUI('inv');
 });
-document.getElementById('peebtn').addEventListener('click', e => { e.stopPropagation(); pee(); });
-document.getElementById('poopbtn').addEventListener('click', e => { e.stopPropagation(); poop(); });
 
 /* guard: once the game is running an accidental Ctrl+W / window close asks before leaving
    (Chrome's close-window shortcut fires on Ctrl+W — easy to hit when Ctrl is held as a sprint key).
@@ -3244,7 +3224,6 @@ function useToolRight() {
     removeItem(292, 1);
     refreshHotbar();
     germs = Math.min(10, germs + 4);
-    bowel = Math.min(VITAL_MAX, bowel + 2.5);
     sickT = Math.max(sickT, 6);
     damagePlayer(1, null, 'poison');
     updateVitalsHUD();
@@ -3262,8 +3241,6 @@ function useToolRight() {
     hunger = Math.min(VITAL_MAX, hunger + pts);
     if (isGreen) greensT = Math.min(2 * DAY_LEN, greensT + 0.9 * DAY_LEN);   // vegetables keep your greens up
     blood = Math.min(VITAL_MAX, blood + (isGreen ? 0.9 : 0.35));               // food helps rebuild blood
-    kidney = Math.min(20, kidney + (it.id === 243 ? 3 : it.id === 19 ? 2.5 : 0.6));   // juicy fruit goes to the kidneys, other food a little
-    digest = Math.min(20, digest + ((it.id === 243 || it.id === 19) ? 0.4 : pts * 0.9));     // solid food heads down the gut
     if (hurt) playerHP = Math.min(MAX_HP, playerHP + 1);
     updateHearts(); updateVitalsHUD();
     refreshHotbar();
@@ -3905,8 +3882,7 @@ function makeVillager(e, cx, cz, site, idx) {
   e.job = { item: jd.item, every: jd.time, t: 5 + idx * 4 + Math.random() * 6, busy: 0, carry: 0 };
   if (tr.id === 'lazy') e.speed = 0.85;
   if (tr.id === 'nervous') e.speed = 1.35;
-  /* the same body you have: appetite, kidneys → bladder, gut → bowel, heart, lungs */
-  e.v = { hunger: 5 + Math.random() * 4, thirst: 5 + Math.random() * 4, greensT: 1.5 * DAY_LEN, bladder: Math.random() * 1.2, kidney: 0, bowel: Math.random() * 1.2, digest: 0, wetT: 0, messT: 0,
+  e.v = { hunger: 5 + Math.random() * 4, thirst: 5 + Math.random() * 4, greensT: 1.5 * DAY_LEN,
           stage: 0, weak: 0, restT: 0, progT: 0, dmgT: 0, vtT: 0, vtFromShock: false, care: null, bpm: 62, breath: 13, o2: VITAL_MAX, starveT: 0, dehydT: 0 };
   setHandItem(e, jd.tool);
   dressVillager(e, look.prof);
@@ -4004,32 +3980,10 @@ function doTrade(i) {
 }
 
 /* ---------------- villagers live by the same body rules you do ----------------
-   hunger, thirst, greens, kidneys → bladder → pee, gut → bowel → poop, a heart
-   whose rate follows what they are doing, and lungs whose breathing follows the
-   heart. They self-care (eat, drink, step aside to pee or poop) and suffer the
-   same accidents: wet/mess themselves, starve, dehydrate, and the same 10-stage
-   heart ladder after a lightning shock. */
-const vPileGeo = new THREE.ConeGeometry(0.22, 0.26, 8);
-const vDecals = [];                                      // villager pee puddles / poop piles fading in the world
-function vDecal(kind, x, y, z) {
-  const pee = kind === 'pee';
-  let m;
-  if (pee) m = buildPuddle(x, z, y, 0.7, 0xd9c24a, 0.5, ((x * 13 + z * 7) | 0) & 1023);   // drapes over the villager's ground
-  else {
-    m = new THREE.Mesh(vPileGeo, new THREE.MeshBasicMaterial({ color: 0x6b4a2a, transparent: true, opacity: 0.9, depthWrite: false }));
-    m.position.set(x, y + 0.16, z);
-  }
-  if (!m) return;
-  scene.add(m);
-  vDecals.push({ m, t: pee ? 18 : 40, life: pee ? 18 : 40, op: pee ? 0.5 : 0.9 });
-}
-function updateVDecals(dt) {
-  for (let i = vDecals.length - 1; i >= 0; i--) {
-    const d = vDecals[i]; d.t -= dt;
-    if (d.t <= 0) { scene.remove(d.m); if (d.m.geometry !== vPileGeo) d.m.geometry.dispose(); d.m.material.dispose(); vDecals.splice(i, 1); }
-    else d.m.material.opacity = d.op * (d.t / d.life);
-  }
-}
+   hunger, thirst, greens, a heart whose rate follows what they are doing, and
+   lungs whose breathing follows the heart. They self-care (eat, drink) and
+   suffer the same starvation, dehydration and 10-stage heart ladder after a
+   lightning shock. */
 function setVillagerStage(e, n, cause) {
   const v = e.v; if (!v) return;
   n = Math.max(0, Math.min(10, n | 0));
@@ -4111,33 +4065,21 @@ function updateVillagerBody(e, dt, time, moving, working) {
     }
   }
   if (e.dying) return;
-  /* appetite, kidneys, gut — identical clocks to the player's */
-  if (v.wetT > 0) v.wetT = Math.max(0, v.wetT - dt);
-  if (v.messT > 0) v.messT = Math.max(0, v.messT - dt);
+  /* appetite — identical clocks to the player's */
   if (v.greensT > 0) v.greensT = Math.max(0, v.greensT - dt);
   v.hunger = Math.max(0, v.hunger - dt / (working ? 34 : 46));
   v.thirst = Math.max(0, v.thirst - dt / 32);
-  const km = v.kidney > 0 ? Math.min(v.kidney, v.kidney * dt / 80 + 0.0004 * dt) : 0;
-  v.kidney -= km;
-  v.bladder = Math.min(VITAL_MAX, v.bladder + dt / 300 + km);
-  if (v.digest > 0) { const mv = Math.min(v.digest, v.digest * dt / 40 + 0.0008 * dt); v.digest -= mv; v.bowel = Math.min(VITAL_MAX, v.bowel + mv); }
-  if (v.bladder >= VITAL_MAX) { v.bladder = 0; v.wetT = 45; logEv('vWet', e.villager.name); }    // couldn't get a quiet moment
-  if (v.bowel >= VITAL_MAX) { v.bowel = 0; v.messT = 60; logEv('vMess', e.villager.name); }
-  /* self-care: stop for a moment and take care of business */
+  /* self-care: stop for a moment to eat or drink */
   if (!v.care) {
     if (v.stage < 7 && !panicking && !(e.job && e.job.busy > 0)) {
       if (v.hunger < 2.5 || v.thirst < 2.5) v.care = { kind: v.thirst < v.hunger ? 'drink' : 'eat', t: 1.6 };
-      else if (v.bladder >= 8.2) v.care = { kind: 'pee', t: 1.4 };
-      else if (v.bowel >= 8.2) v.care = { kind: 'poop', t: 1.6 };
     }
   } else if (!panicking && !moving) {
     v.care.t -= dt;
     if (v.care.t <= 0) {
       const k = v.care.kind; v.care = null;
-      if (k === 'eat') { v.hunger = VITAL_MAX; v.greensT = 2 * DAY_LEN; v.digest = Math.min(20, v.digest + 6); logEv('vEat', e.villager.name); }
-      else if (k === 'drink') { v.thirst = VITAL_MAX; v.kidney = Math.min(20, v.kidney + 2.5); logEv('vDrink', e.villager.name); }
-      else if (k === 'pee') { if (v.bladder >= 0.8) vDecal('pee', pos.x, pos.y, pos.z); v.bladder = 0; logEv('vPee', e.villager.name); }
-      else if (k === 'poop') { v.bowel = 0; vDecal('poop', pos.x, pos.y, pos.z); logEv('vPoop', e.villager.name); }
+      if (k === 'eat') { v.hunger = VITAL_MAX; v.greensT = 2 * DAY_LEN; logEv('vEat', e.villager.name); }
+      else if (k === 'drink') { v.thirst = VITAL_MAX; logEv('vDrink', e.villager.name); }
     }
   }
   /* starving / parched: the same damage clock as yours */
@@ -4201,7 +4143,7 @@ function animalThink(e, dt, time, dx, dz, distP) {
     ai.panicT = (e.villager && e.villager.trait === 'nervous' ? 3.6 : 2.2) + Math.random() * 1.6;
   if (e.villager && e.villager.trait === 'brave') ai.panicT = 0;
   if (e.type === 'villager' && e.job && e.job.busy > 0 && ai.panicT <= 0) return { tx: 0, tz: 0, spd: 0 };   // busy crafting
-  if (e.type === 'villager' && e.v && e.v.care && ai.panicT <= 0) return { tx: 0, tz: 0, spd: 0 };   // eating, drinking or answering nature
+  if (e.type === 'villager' && e.v && e.v.care && ai.panicT <= 0) return { tx: 0, tz: 0, spd: 0 };   // eating or drinking
   // panic is contagious within the herd
   if (ai.panicT <= 0 && ai.coolT <= 0 && distP < 10 && e.type !== 'villager') {
     for (const o of entities) {
@@ -4327,7 +4269,6 @@ function updateEntities(time, dt) {
     } else {                                                      // animal AI: graze / herd / bolt
       const r = animalThink(e, dt, time, dx, dz, distP);
       tx = r.tx; tz = r.tz; spd = r.spd;
-      if (e.type === 'villager' && e.v && (e.v.wetT > 0 || e.v.messT > 0)) spd *= 0.8;   // soggy / filthy — slowed down, the villager version of your stamina rule
     }
 
     // move horizontally, stopped by solid blocks at chest height (with 1-block step-up)
@@ -4555,75 +4496,16 @@ updateHearts();
    meter costs health. Stamina is the boost budget: R runs at double speed until
    stamina is spent, then you catch your breath before you can boost again. */
 const FOOD_PTS = { 19: 3, 240: 3, 241: 3, 242: 4, 243: 5, 244: 3, 245: 3, 246: 4, 247: 3, 248: 3, 249: 4, 258: 4, 259: 4, 267: 3, 291: 3, 293: 4, 294: 3, 295: 4 };  // hunger per food
-const vitEls = { hunger: document.getElementById('vithunger'), thirst: document.getElementById('vitthirst'), stam: document.getElementById('vitstam'), greens: document.getElementById('vitgreens'), bladder: document.getElementById('vitbladder'), bowel: document.getElementById('vitbowel'), lungs: document.getElementById('vitlungs'), germs: document.getElementById('vitgerms'), blood: document.getElementById('vitblood') };
-const vitFills = { hunger: document.getElementById('hungerfill'), thirst: document.getElementById('thirstfill'), stam: document.getElementById('stamfill'), greens: document.getElementById('greensfill'), bladder: document.getElementById('bladderfill'), bowel: document.getElementById('bowelfill'), lungs: document.getElementById('lungsfill'), germs: document.getElementById('germsfill'), blood: document.getElementById('bloodfill') };
-const vitShown = { h: -1, t: -1, s: -1, g: -1, b: -1, o: -1, l: -1, m: -1, bl: -1 };
-/* pee puddle: a shallow yellow wet patch that hugs the ground. It is built from small
-   quads sampled per column at that column's own ground height, so on a step, a slope or
-   the edge of a hole the water stays on the surface instead of hovering in the air like
-   a plate. The puddle re-drapes every 0.4 s: dig under it or lay a block and it follows. */
-function buildPuddle(cx, cz, feetY, radius, color, opacity, seed) {
-  const pos = [], idx = [], step = 0.34;
-  const cells = Math.ceil(radius / step);
-  let vi = 0;
-  for (let ix = -cells; ix <= cells; ix++) for (let iz = -cells; iz <= cells; iz++) {
-    const px = cx + ix * step, pz = cz + iz * step;
-    const dx = px - cx, dz = pz - cz, d = Math.hypot(dx, dz);
-    const a = Math.atan2(dz, dx);
-    const rim = radius * (0.78 + 0.16 * Math.sin(a * 3 + seed) + 0.10 * Math.sin(a * 5 + seed * 2.3));   // ragged rim
-    if (d > rim) continue;
-    if (d > rim - 0.12 && ((ix + iz + seed) & 1)) continue;                 // dithered edge
-    const gy = groundY(px, pz, feetY + 1.2, 4);
-    if (gy === null || gy < feetY - 1.02 || gy > feetY + 0.3) continue;     // flat or one step down — never up a wall
-    const y = gy + 0.035 + ((((ix * 7 + iz * 13 + seed) % 5) + 5) % 5) * 0.001;
-    const h = step * 0.52;
-    for (const [ox, oz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(px + ox * h, y, pz + oz * h);
-    idx.push(vi, vi + 2, vi + 1, vi, vi + 3, vi + 2); vi += 4;
-  }
-  if (!vi) return null;
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setIndex(idx);
-  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
-  return new THREE.Mesh(geo, mat);
-}
-let peePuddle = null, puddleSpec = null, puddleRedraw = 0;
-function puddleView() {
-  const a = peePuddle ? peePuddle.geometry.attributes.position.array : null;
-  let yMin = null, yMax = null;
-  if (a) for (let i = 1; i < a.length; i += 3) { if (yMin === null || a[i] < yMin) yMin = a[i]; if (yMax === null || a[i] > yMax) yMax = a[i]; }
-  return { puddle: !!peePuddle, puddleT: +puddleT.toFixed(1), quads: peePuddle ? peePuddle.geometry.index.count / 6 : 0,
-           yMin, yMax, spec: puddleSpec ? { x: +puddleSpec.x.toFixed(2), z: +puddleSpec.z.toFixed(2), y: puddleSpec.y } : null };
-}
-function removePeePuddle() {
-  if (peePuddle) { scene.remove(peePuddle); peePuddle.geometry.dispose(); peePuddle.material.dispose(); peePuddle = null; }
-  puddleSpec = null; puddleT = 0;
-}
-function redrapePeePuddle() {                        // rebuild the mesh at the current terrain heights under it
-  if (!puddleSpec) { removePeePuddle(); return; }
-  const sp = puddleSpec, op = 0.55 * Math.max(0, puddleT / 18);
-  const mesh = buildPuddle(sp.x, sp.z, sp.y, sp.r, 0xd9c24a, op, sp.seed);
-  if (peePuddle) { scene.remove(peePuddle); peePuddle.geometry.dispose(); peePuddle.material.dispose(); }
-  peePuddle = mesh;
-  if (mesh) scene.add(mesh); else removePeePuddle();
-}
-/* poop pile: a little brown mound where you went */
-const poopPile = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.32, 8), new THREE.MeshBasicMaterial({ color: 0x6b4a2a, transparent: true, opacity: 0.95 }));
-poopPile.visible = false; scene.add(poopPile);
+const vitEls = { hunger: document.getElementById('vithunger'), thirst: document.getElementById('vitthirst'), stam: document.getElementById('vitstam'), greens: document.getElementById('vitgreens'), lungs: document.getElementById('vitlungs'), germs: document.getElementById('vitgerms'), blood: document.getElementById('vitblood') };
+const vitFills = { hunger: document.getElementById('hungerfill'), thirst: document.getElementById('thirstfill'), stam: document.getElementById('stamfill'), greens: document.getElementById('greensfill'), lungs: document.getElementById('lungsfill'), germs: document.getElementById('germsfill'), blood: document.getElementById('bloodfill') };
+const vitShown = { h: -1, t: -1, s: -1, g: -1, l: -1, m: -1, bl: -1 };
 function updateVitalsHUD() {
   const h = Math.round(hunger / VITAL_MAX * 100), t = Math.round(thirst / VITAL_MAX * 100), s = Math.round(stamina / VITAL_MAX * 100);
   const g = Math.round(Math.max(0, Math.min(1, greensT / (2 * DAY_LEN))) * 100);
-  const b = Math.round(bladder / VITAL_MAX * 100);
-  const o = Math.round(bowel / VITAL_MAX * 100);
   if (h !== vitShown.h) { vitShown.h = h; vitFills.hunger.style.width = h + '%'; vitEls.hunger.classList.toggle('low', hunger < 3); }
   if (t !== vitShown.t) { vitShown.t = t; vitFills.thirst.style.width = t + '%'; vitEls.thirst.classList.toggle('low', thirst < 3); }
   if (s !== vitShown.s) { vitShown.s = s; vitFills.stam.style.width = s + '%'; vitEls.stam.classList.toggle('low', stamina < 2); }
   if (g !== vitShown.g) { vitShown.g = g; vitFills.greens.style.width = g + '%'; vitEls.greens.classList.toggle('low', greensT <= 0.3 * DAY_LEN); }
-  if (b !== vitShown.b) { vitShown.b = b; vitFills.bladder.style.width = b + '%'; vitEls.bladder.classList.toggle('low', bladder >= 8.5); }
-  if (o !== vitShown.o) { vitShown.o = o; vitFills.bowel.style.width = o + '%'; vitEls.bowel.classList.toggle('low', bowel >= 8.5); }
-  const bu = bladder >= 7.5, ou = bowel >= 7.5;        // pulse the top-right 🚽 / 💩 buttons when it's time
-  if (bu !== vitShown.bu) { vitShown.bu = bu; const el = document.getElementById('peebtn'); if (el) el.classList.toggle('urgent', bu); }
-  if (ou !== vitShown.ou) { vitShown.ou = ou; const el = document.getElementById('poopbtn'); if (el) el.classList.toggle('urgent', ou); }
   const l = Math.round(o2 / VITAL_MAX * 100);
   if (l !== vitShown.l) { vitShown.l = l; vitFills.lungs.style.width = l + '%'; vitEls.lungs.classList.toggle('low', o2 < 3); }
   const gr = germs > 0.2 ? Math.round(germs / VITAL_MAX * 100) : 0;
@@ -4646,7 +4528,7 @@ function updateVitals(dt) {
   if (hunger > 0) hunger = Math.max(0, hunger - dt / (boostOn ? 22 : 40));   // full → empty in ~6.5 min, sooner when boosting
   if (thirst > 0) thirst = Math.max(0, thirst - dt / 28);                      // full → empty in ~4.5 min
   if (boostOn) stamina = Math.max(0, stamina - dt / 3);                        // ~30 s of boost from full
-  else stamina = Math.min(VITAL_MAX, stamina + dt / ((wetT > 0 || messT > 0) ? 3.2 : 1.6));   // ~16 s to catch your breath (soggy/filthy pants: half speed)
+  else stamina = Math.min(VITAL_MAX, stamina + dt / 1.6);   // ~16 s to catch your breath
   /* overexertion: running the stamina tank bone dry (boosting) strains the heart — may skip into a rhythm disorder */
   if (stamina <= 0.2 && !boostSpent) {
     boostSpent = true;
@@ -4674,62 +4556,9 @@ function updateVitals(dt) {
       }
     }
   } else lowBloodT = 0;
-  /* bladder: a slow metabolic trickle (full in ~5 min) plus whatever the kidneys filter out of your drinks;
-     the kidneys take a few minutes to turn fluid into pee (exponential, ~80 s half-life-ish), so a drink
-     only shows up as a rising bar over the next 2–3 min; at full you wet yourself */
-  if (wetT > 0) wetT = Math.max(0, wetT - dt);
-  if (messT > 0) messT = Math.max(0, messT - dt);
-  if (puddleT > 0) {
-    puddleT -= dt;
-    if (puddleT <= 0 || !peePuddle) removePeePuddle();
-    else {
-      peePuddle.material.opacity = 0.55 * Math.max(0, puddleT / 18);
-      puddleRedraw -= dt;
-      if (puddleRedraw <= 0) { puddleRedraw = 0.4; redrapePeePuddle(); }
-    }
-  }
-  if (poopT > 0) { poopT -= dt; poopPile.material.opacity = 0.95 * Math.max(0, poopT / 40); if (poopT <= 0) poopPile.visible = false; }
-  const kMove = kidney > 0 ? Math.min(kidney, kidney * dt / 80 + 0.0004 * dt) : 0;   // kidneys filter blood → urine
-  kidney -= kMove;
-  bladder = Math.min(VITAL_MAX, bladder + dt / 300 + kMove);
-  if (bladder >= VITAL_MAX) {
-    bladder = 0; wetT = 45;
-    flash('You couldn\'t hold it — you wet yourself! 💦 (soggy: stamina recovers slower)', 3200);
-    logEv('wet', `hp=${playerHP}`); updateVitalsHUD();
-  }
-  /* bowels: food transits the gut into the large intestine over ~40 s; at full you mess yourself */
-  if (digest > 0) {
-    const move = Math.min(digest, digest * dt / 40 + 0.0008 * dt);
-    digest -= move; bowel = Math.min(VITAL_MAX, bowel + move);
-  }
-  if (bowel >= VITAL_MAX) {
-    bowel = 0; messT = 60; slipT = 0; slipWarn = false;
-    flash('You couldn\'t hold it — you pooped yourself! 💩 (filthy: stamina recovers slower)', 3200);
-    logEv('mess', `hp=${playerHP}`); updateVitalsHUD();
-  }
-  /* red zone: a nearly-full bowel can't be held for long — you may poop yourself BEFORE the bar is full.
-     Diarrhea (germs ≥ 3) drops the threshold to 7.5 and speeds the clock; boosting speeds it up too. */
-  const slipAt = germs >= 3 ? POOP_SLIP_AT - 1 : POOP_SLIP_AT;
-  if (bowel >= slipAt) {
-    if (!slipWarn) { slipWarn = true; flash('💩 You can\'t hold it much longer — press O NOW!', 2800); logEv('hint', 'poop-urgent'); }
-    const slipMul = (boostOn ? 1.7 : 1) * (germs >= 3 ? 1.8 : 1);
-    slipT += dt * slipMul;
-    if (slipT >= POOP_SLIP_TIME) {
-      const pct = Math.round(bowel / VITAL_MAX * 100);
-      bowel = 0; slipT = 0; slipWarn = false; messT = 60;
-      flash('You couldn\'t hold it — you pooped yourself! 💩 (filthy: stamina recovers slower)', 3200);
-      logEv('mess', `early ${pct}% hp=${playerHP}`); updateVitalsHUD();
-    }
-  } else { slipT = 0; if (bowel < slipAt - 1.5) slipWarn = false; }
-  /* in-game reminders: once per fill, tell the player which key empties the bar */
-  if (bladder >= 7.5 && !bladderWarn) { bladderWarn = true; flash('🚽 Your bladder is filling — press P to pee', 2800); logEv('hint', 'pee'); }
-  else if (bladder < 5) bladderWarn = false;
-  if (bowel >= 7.5 && !bowelWarn) { bowelWarn = true; flash('💩 You need to poop — press O', 2800); logEv('hint', 'poop'); }
-  else if (bowel < 5) bowelWarn = false;
-  /* gut bacteria from untreated water: irritates the gut (bowels fill fast), saps appetite, clears on its own in ~2–3 min; a heavy dose (≥6) makes you vomit hearts away */
+  /* gut bacteria from untreated water: saps appetite, clears on its own in ~2–3 min; a heavy dose (≥6) makes you vomit hearts away */
   if (germs > 0) {
     germs = Math.max(0, germs - dt / 45);
-    bowel = Math.min(VITAL_MAX, bowel + germs * dt * 0.05);
     hunger = Math.max(0, hunger - dt * 0.012 * germs);
     if (germs >= 6) {
       sickT += dt;
@@ -4800,8 +4629,7 @@ function respawn() {
   playerHP = MAX_HP;
   hunger = VITAL_MAX; thirst = VITAL_MAX; stamina = VITAL_MAX; boostOn = false; starveT = 0; dehydT = 0; boostSpent = false;
   greensT = Math.max(greensT, DAY_LEN);
-  bladder = 0; kidney = 0; wetT = 0;
-  bowel = 0; digest = 0; messT = 0; germs = 0; sickT = 0; slipT = 0; slipWarn = false;
+  germs = 0; sickT = 0;
   blood = VITAL_MAX; bleedT = 0; lowBloodT = 0; bloodWarn1 = false; bloodWarn2 = false;
   heartStage = 0; restT = 0; progT = 0; dmgT = 0; shockUntilT = -9; sleepT = 0; idleT = 0;
   o2 = VITAL_MAX; drownT = 0; breathRate = 12; breathPhase = 0;
@@ -4891,7 +4719,6 @@ function drinkWater() {                                  // right-click with an 
   if (thirst >= VITAL_MAX) { flash('Not thirsty'); return; }
   const before = thirst;
   thirst = Math.min(VITAL_MAX, thirst + 5);
-  kidney = Math.min(20, kidney + 2.5);                     // the kidneys will turn this into pee over the next minutes
   let bugTxt = '';
   if (Math.random() < 0.65) {                              // raw lake / river water is untreated — often carries bacteria
     const g = 2 + Math.random() * 3;
@@ -4900,8 +4727,8 @@ function drinkWater() {                                  // right-click with an 
     logEv('bacteria', `raw water +${g.toFixed(1)} germs=${germs.toFixed(1)}`);
   }
   updateVitalsHUD();
-  flash(`You drink from the water — +${Math.round(thirst - before)} thirst · 🫘 kidneys filtering${bugTxt}`);
-  logEv('drink', `thirst=${thirst.toFixed(1)} kidney=${kidney.toFixed(1)} bladder=${bladder.toFixed(1)} germs=${germs.toFixed(1)}`);
+  flash(`You drink from the water — +${Math.round(thirst - before)} thirst${bugTxt}`);
+  logEv('drink', `thirst=${thirst.toFixed(1)} germs=${germs.toFixed(1)}`);
 }
 function waterNear(r = 4) {                              // standing in or next to water (for filling a bottle)
   if (nearWater()) return true;
@@ -4921,7 +4748,6 @@ function drinkBottle() {                                 // right-click a Water 
   const clean = it.id === 289, before = thirst;
   removeItem(it.id, 1); addItem(287, 1);                 // the empty bottle comes back for a refill
   thirst = Math.min(VITAL_MAX, thirst + 6);
-  kidney = Math.min(20, kidney + 2.5);
   if (clean) {
     flash(`You drink the clean water — +${Math.round(thirst - before)} thirst 💧 safe`);
     logEv('drinkBottle', `clean thirst=${thirst.toFixed(1)}`);
@@ -4935,33 +4761,6 @@ function drinkBottle() {                                 // right-click a Water 
     logEv('drinkBottle', `untreated-ok thirst=${thirst.toFixed(1)}`);
   }
   updateVitalsHUD(); refreshHotbar();
-}
-function pee() {                                         // P: empty the bladder where you stand
-  if (deathTimer > 0) return;
-  if (heartUnconscious()) { flash('You are unconscious — you can\'t pee right now'); return; }
-  if (bladder < 0.8) { flash(`You don't need to pee yet — the 🚽 bar is only at ${Math.round(bladder / VITAL_MAX * 100)}% (press P, or the 🚽 Pee button, when it fills)`); return; }
-  const amt = bladder;
-  bladder = 0; wetT = 0; updateVitalsHUD();
-  const gy = groundY(player.pos.x, player.pos.z, player.pos.y + 1.2, 12);
-  removePeePuddle();
-  if (gy !== null) {
-    puddleSpec = { x: player.pos.x, z: player.pos.z, y: gy, r: 0.95, seed: (Math.random() * 1000) | 0 };
-    puddleT = 18; puddleRedraw = 0.4;
-    redrapePeePuddle();
-  }
-  flash(`Ahh — you pee (${Math.round(amt / VITAL_MAX * 100)}% bladder emptied) 💛`, 2200);
-  logEv('pee', `amt=${amt.toFixed(1)}`);
-}
-function poop() {                                        // O: empty the bowels where you stand
-  if (deathTimer > 0) return;
-  if (heartUnconscious()) { flash('You are unconscious — you can\'t poop right now'); return; }
-  if (bowel < 1) { flash(`You don't need to poop yet — the 💩 bar is only at ${Math.round(bowel / VITAL_MAX * 100)}% (press O, or the 💩 Poop button, when it fills)`); return; }
-  const amt = bowel;
-  bowel = 0; messT = 0; slipT = 0; slipWarn = false; updateVitalsHUD();
-  const gy = groundY(player.pos.x, player.pos.z, player.pos.y + 1.2, 12);
-  if (gy !== null) { poopPile.position.set(player.pos.x, gy + 0.16, player.pos.z); poopPile.material.opacity = 0.95; poopPile.visible = true; poopT = 40; }
-  flash(`💩 You poop (${Math.round(amt / VITAL_MAX * 100)}% emptied) — much lighter`, 2200);
-  logEv('poop', `amt=${amt.toFixed(1)}`);
 }
 /* ---------------- organs: the heart ----------------
    Electric shocks (storm lightning) and dehydration can throw the heart into an
@@ -5861,7 +5660,6 @@ function tick() {
   if (uiOpen === 'furnace' && (furnUIAcc += dt) >= 0.25) { furnUIAcc = 0; refreshUI(); }
   updateArrows(dt);
   updateFX(dt);
-  updateVDecals(dt);
   if ((saveAcc += dt) >= 5) { saveAcc = 0; saveGame(); }   // autosave every 5 s
   const nowS = nowMs * 0.001;
   if (deathTimer > 0) {
@@ -5923,7 +5721,7 @@ function saveGame() {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       v: 1, at: Date.now(),
       player: { x: player.pos.x, y: player.pos.y, z: player.pos.z, yaw: player.yaw, pitch: player.pitch, hp: playerHP,
-                hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), greens: Math.round(greensT), bladder: +bladder.toFixed(1), kidney: +kidney.toFixed(1), wet: Math.round(wetT), bowel: +bowel.toFixed(1), digest: +digest.toFixed(1), mess: Math.round(messT), heartStage: heartStage, heartWeak: +heartWeak.toFixed(2), o2: +o2.toFixed(1), germs: +germs.toFixed(1), blood: +blood.toFixed(1), bleedT: +bleedT.toFixed(1), armor: { ...worn } },
+                hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), greens: Math.round(greensT), heartStage: heartStage, heartWeak: +heartWeak.toFixed(2), o2: +o2.toFixed(1), germs: +germs.toFixed(1), blood: +blood.toFixed(1), bleedT: +bleedT.toFixed(1), armor: { ...worn } },
       time: gameTime, selected, creative: creative,
       inv: inv.map(s => s ? { id: s.id, n: s.n } : null),
       edits: ed,
@@ -5971,12 +5769,6 @@ function loadGame() {
       : d.player.heart === 'arrest' ? 6 : d.player.heart === 'irregular' ? 1 : 0;
     heartWeak = Number.isFinite(+d.player.heartWeak) ? Math.max(0, Math.min(1, +d.player.heartWeak)) : 0;
     greensT = Number.isFinite(+d.player.greens) ? Math.max(0, Math.min(2 * DAY_LEN, +d.player.greens)) : DAY_LEN;
-    bladder = Number.isFinite(+d.player.bladder) ? Math.max(0, Math.min(VITAL_MAX, +d.player.bladder)) : 0;
-    kidney = Number.isFinite(+d.player.kidney) ? Math.max(0, +d.player.kidney) : 0;
-    wetT = Number.isFinite(+d.player.wet) ? Math.max(0, +d.player.wet) : 0;
-    bowel = Number.isFinite(+d.player.bowel) ? Math.max(0, Math.min(VITAL_MAX, +d.player.bowel)) : 0;
-    digest = Number.isFinite(+d.player.digest) ? Math.max(0, +d.player.digest) : 0;
-    messT = Number.isFinite(+d.player.mess) ? Math.max(0, +d.player.mess) : 0;
     o2 = Number.isFinite(+d.player.o2) ? Math.max(0, Math.min(VITAL_MAX, +d.player.o2)) : VITAL_MAX;
     germs = Number.isFinite(+d.player.germs) ? Math.max(0, Math.min(VITAL_MAX, +d.player.germs)) : 0;
     blood = Number.isFinite(+d.player.blood) ? Math.max(0, Math.min(VITAL_MAX, +d.player.blood)) : VITAL_MAX;
@@ -6127,17 +5919,10 @@ window.__vox = {
   countBlocks: (ids) => { const set = new Set(ids); let n = 0; for (const c of chunks.values()) for (let i = 0; i < c.vox.length; i++) if (set.has(c.vox[i])) n++; return n; },
   chunkCount: () => chunks.size,
   use: () => useToolRight(),
-  vitals: () => ({ hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), blood: +blood.toFixed(1), bleed: +bleedT.toFixed(1), bladder: +bladder.toFixed(1), kidney: +kidney.toFixed(1), o2: +o2.toFixed(1), breath: +breathRate.toFixed(1), wet: +wetT.toFixed(1), bowel: +bowel.toFixed(1), digest: +digest.toFixed(1), mess: +messT.toFixed(1), slipT: +slipT.toFixed(1), boostOn, starving: hunger <= 0, dehydrated: thirst <= 0, germs: +germs.toFixed(1), drinkCd: +(drinkT + 1.5 - performance.now() * 0.001).toFixed(1) }),
-  pee: () => { pee(); return Object.assign({ bladder: +bladder.toFixed(1), wet: +wetT.toFixed(1) }, puddleView()); },
-  puddle: () => puddleView(),
-  setBladder: (v) => { bladder = Math.max(0, Math.min(VITAL_MAX, +v || 0)); updateVitalsHUD(); return +bladder.toFixed(1); },
-  setKidney: (v) => { kidney = Math.max(0, Math.min(20, +v || 0)); return +kidney.toFixed(1); },
+  vitals: () => ({ hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), blood: +blood.toFixed(1), bleed: +bleedT.toFixed(1), o2: +o2.toFixed(1), breath: +breathRate.toFixed(1), boostOn, starving: hunger <= 0, dehydrated: thirst <= 0, germs: +germs.toFixed(1), drinkCd: +(drinkT + 1.5 - performance.now() * 0.001).toFixed(1) }),
   lungs: () => ({ rate: +breathRate.toFixed(1), target: +targetBreaths().toFixed(1), o2: +o2.toFixed(1), phase: +breathPhase.toFixed(2), under: headUnderwater(), drownT: +drownT.toFixed(1) }),
   lungsTick: (dt) => { updateLungs(dt); return { rate: +breathRate.toFixed(1), target: +targetBreaths().toFixed(1), o2: +o2.toFixed(1), under: headUnderwater() }; },
   setO2: (v) => { o2 = Math.max(0, Math.min(VITAL_MAX, +v || 0)); updateVitalsHUD(); return +o2.toFixed(1); },
-  poop: () => { poop(); return { bowel: +bowel.toFixed(1), mess: +messT.toFixed(1), pile: poopPile.visible, poopT: +poopT.toFixed(1) }; },
-  setBowel: (v) => { bowel = Math.max(0, Math.min(VITAL_MAX, +v || 0)); updateVitalsHUD(); return +bowel.toFixed(1); },
-  setDigest: (v) => { digest = Math.max(0, Math.min(20, +v || 0)); return +digest.toFixed(1); },
   germs: () => ({ level: +germs.toFixed(1), sickT: +sickT.toFixed(1), bar: vitFills.germs.style.width, shown: vitEls.germs.style.display !== 'none' }),
   setGerms: (v) => { germs = Math.max(0, Math.min(VITAL_MAX, +v || 0)); updateVitalsHUD(); return +germs.toFixed(1); },
   setVitals: (h, t, s) => { setVitals(h, t, s); return { hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1) }; },
@@ -6145,8 +5930,8 @@ window.__vox = {
   setBlood: (v) => { blood = Math.max(0, Math.min(VITAL_MAX, +v || 0)); updateVitalsHUD(); return +blood.toFixed(1); },
   setBleed: (v) => { bleedT = Math.max(0, +v || 0); updateVitalsHUD(); return +bleedT.toFixed(1); },
   hitPlayer: (dmg, src) => { damagePlayer(+dmg || 1, null, src || 'mob'); return playerHP; },
-  vitalsTick: (dt) => { updateVitals(dt); return { hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), blood: +blood.toFixed(1), bleed: +bleedT.toFixed(1), bladder: +bladder.toFixed(1), kidney: +kidney.toFixed(1), wet: +wetT.toFixed(1), bowel: +bowel.toFixed(1), digest: +digest.toFixed(1), mess: +messT.toFixed(1), hp: playerHP }; },
-  vitalsHUD: () => ({ hw: vitFills.hunger.style.width, tw: vitFills.thirst.style.width, sw: vitFills.stam.style.width, bw: vitFills.bladder.style.width, ow: vitFills.bowel.style.width, low: [vitEls.hunger.classList.contains('low'), vitEls.thirst.classList.contains('low'), vitEls.stam.classList.contains('low')], blow: vitEls.bladder.classList.contains('low'), olow: vitEls.bowel.classList.contains('low') }),
+  vitalsTick: (dt) => { updateVitals(dt); return { hunger: +hunger.toFixed(1), thirst: +thirst.toFixed(1), stamina: +stamina.toFixed(1), blood: +blood.toFixed(1), bleed: +bleedT.toFixed(1), hp: playerHP }; },
+  vitalsHUD: () => ({ hw: vitFills.hunger.style.width, tw: vitFills.thirst.style.width, sw: vitFills.stam.style.width, low: [vitEls.hunger.classList.contains('low'), vitEls.thirst.classList.contains('low'), vitEls.stam.classList.contains('low')] }),
   heart: () => ({ stage: heartStage, name: HEART_STAGES[heartStage], unconscious: heartUnconscious(), weak: +heartWeak.toFixed(2), vtFromShock, rest: +restT.toFixed(1), progT: +progT.toFixed(1), dmgT: +dmgT.toFixed(1), vtT: +vtT.toFixed(1), shockCd: +(shockUntilT - performance.now() * 0.001).toFixed(1), label: organEl.textContent, cls: organEl.className, bolt: bolt.visible, flash: +lightningFlash.toFixed(2) }),
   greens: () => ({ t: +greensT.toFixed(1), days: +(greensT / DAY_LEN).toFixed(2), ok: greensT > 0, bar: vitFills.greens.style.width, low: vitEls.greens.classList.contains('low') }),
   setGreens: (v) => { greensT = Math.max(0, Math.min(2 * DAY_LEN, +v || 0)); updateVitalsHUD(); return +greensT.toFixed(1); },
@@ -6179,17 +5964,16 @@ window.__vox = {
   tradeDo: (i) => { doTrade(i); return { ui: uiOpen }; },
   tradeOpen: (name) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name); if (!e) return null; tradeVillager = e; openUI('trade', null); return true; },
   tradeList: () => VILLAGER_TRADES,
-  villagers: () => entities.filter(e => e.type === 'villager').map(e => ({ name: e.villager ? e.villager.name : '?', prof: e.villager ? e.villager.prof : '?', trait: e.villager ? e.villager.trait : '?', x: +e.group.position.x.toFixed(1), y: +e.group.position.y.toFixed(1), z: +e.group.position.z.toFixed(1), hp: e.hp, site: e.vsite ? [+e.vsite.x, +e.vsite.z] : null, parts: e.group.children.length, job: e.job ? { item: e.job.item, carry: e.job.carry, busy: +e.job.busy.toFixed(1), t: +e.job.t.toFixed(1) } : null, held: e.parts.held ? e.parts.held.children.length : -1, sword: !!e.armSword, body: e.v ? { hunger: +e.v.hunger.toFixed(1), thirst: +e.v.thirst.toFixed(1), greens: Math.round(e.v.greensT), bladder: +e.v.bladder.toFixed(1), kidney: +e.v.kidney.toFixed(1), bowel: +e.v.bowel.toFixed(1), digest: +e.v.digest.toFixed(1), wet: Math.round(e.v.wetT), mess: Math.round(e.v.messT), bpm: +e.v.bpm.toFixed(0), breath: +e.v.breath.toFixed(1), o2: +e.v.o2.toFixed(1), stage: e.v.stage, weak: +e.v.weak.toFixed(2), care: e.v.care ? e.v.care.kind : null } : null })),
+  villagers: () => entities.filter(e => e.type === 'villager').map(e => ({ name: e.villager ? e.villager.name : '?', prof: e.villager ? e.villager.prof : '?', trait: e.villager ? e.villager.trait : '?', x: +e.group.position.x.toFixed(1), y: +e.group.position.y.toFixed(1), z: +e.group.position.z.toFixed(1), hp: e.hp, site: e.vsite ? [+e.vsite.x, +e.vsite.z] : null, parts: e.group.children.length, job: e.job ? { item: e.job.item, carry: e.job.carry, busy: +e.job.busy.toFixed(1), t: +e.job.t.toFixed(1) } : null, held: e.parts.held ? e.parts.held.children.length : -1, sword: !!e.armSword, body: e.v ? { hunger: +e.v.hunger.toFixed(1), thirst: +e.v.thirst.toFixed(1), greens: Math.round(e.v.greensT), bpm: +e.v.bpm.toFixed(0), breath: +e.v.breath.toFixed(1), o2: +e.v.o2.toFixed(1), stage: e.v.stage, weak: +e.v.weak.toFixed(2), care: e.v.care ? e.v.care.kind : null } : null })),
   torches: () => ({ count: torches.size, near: torchNear(player.pos.x, player.pos.z, 14), list: [...torches.values()].slice(0, 10) }),
   spawnWave: () => { spawnWave(); return entities.filter(e => !e.dying && (e.type === 'zombie' || e.type === 'skeleton' || e.type === 'spider' || e.type === 'creeper')).length; },
   workNow: (name) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name); if (!e || !e.job) return null; e.ai.mode = 'graze'; e.ai.panicT = 0; e.job.t = 0.01; return { name, busy: e.job.busy, t: +e.job.t.toFixed(2) }; },
   setTrait: (name, id) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name); const tr = VILLAGER_TRAITS.find(t => t.id === id); if (!e || !tr) return false; e.villager.trait = tr.id; e.villager.traitLabel = tr.label; return true; },
-  villagerBody: (name) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; const v = e.v; return { name, hp: e.hp, hunger: +v.hunger.toFixed(1), thirst: +v.thirst.toFixed(1), greens: Math.round(v.greensT), bladder: +v.bladder.toFixed(1), kidney: +v.kidney.toFixed(1), bowel: +v.bowel.toFixed(1), digest: +v.digest.toFixed(1), wet: Math.round(v.wetT), mess: Math.round(v.messT), stage: v.stage, weak: +v.weak.toFixed(2), bpm: +v.bpm.toFixed(0), breath: +v.breath.toFixed(1), o2: +v.o2.toFixed(1), care: v.care ? v.care.kind : null }; },
+  villagerBody: (name) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; const v = e.v; return { name, hp: e.hp, hunger: +v.hunger.toFixed(1), thirst: +v.thirst.toFixed(1), greens: Math.round(v.greensT), stage: v.stage, weak: +v.weak.toFixed(2), bpm: +v.bpm.toFixed(0), breath: +v.breath.toFixed(1), o2: +v.o2.toFixed(1), care: v.care ? v.care.kind : null }; },
   vSet: (name, k, val) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; e.v[k] = +val; return e.v[k]; },
-  vBodyTick: (name, dt, moving, working) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; updateVillagerBody(e, dt, performance.now() * 0.001, !!moving, !!working); return { stage: e.v.stage, care: e.v.care ? e.v.care.kind : null, bpm: +e.v.bpm.toFixed(0), breath: +e.v.breath.toFixed(1), bladder: +e.v.bladder.toFixed(1), bowel: +e.v.bowel.toFixed(1), hp: e.hp }; },
+  vBodyTick: (name, dt, moving, working) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; updateVillagerBody(e, dt, performance.now() * 0.001, !!moving, !!working); return { stage: e.v.stage, care: e.v.care ? e.v.care.kind : null, bpm: +e.v.bpm.toFixed(0), breath: +e.v.breath.toFixed(1), hp: e.hp }; },
   vShock: (name) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; shockVillager(e); return e.v.stage; },
   vStage: (name, n, cause) => { const e = entities.find(o => o.type === 'villager' && o.villager && o.villager.name === name && o.v); if (!e) return null; setVillagerStage(e, n, cause || 'debug'); return e.v.stage; },
-  vDecals: () => vDecals.length,
   torchAt: (dx, dz) => { const x = Math.floor(player.pos.x + dx), z = Math.floor(player.pos.z + dz); const g = groundY(x, z, player.pos.y + 2, 14); if (g === null) return null; setVoxel(x, g, z, 49, true); return [x, g, z]; },
   stock: () => stockVillages(),
   mobs: () => entities.reduce((m, e) => { m[e.type] = (m[e.type] || 0) + 1; return m; }, {}),

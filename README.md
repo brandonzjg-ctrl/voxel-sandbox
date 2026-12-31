@@ -20,7 +20,6 @@ A Minecraft-style voxel world in a single HTML file. Three.js is vendored in `li
 | Place block / use item | Right click |
 | Hotbar | 1–9 / mouse wheel |
 | Fullscreen | F or the top-right button |
-| Pee / Poop | P / O (or the top-right 🚽 / 💩 buttons) |
 | Creative mode | M |
 | Third-person view | V |
 | Help | H |
@@ -33,7 +32,7 @@ A Minecraft-style voxel world in a single HTML file. Three.js is vendored in `li
 - **Day, night and weather** — the Cleanup Crew (zombies, skeletons, spiders, creepers) comes out at night, and torches keep them away. Rain can bring lightning: standing in the open (and carrying metal) draws bolts, and a full iron set reflects them.
 - **Villages** — four named villagers with jobs and personalities who craft and trade: farmers, blacksmiths, librarians, clerics, butchers, masons.
 - **Farming & advanced growing** — wheat, radish, pumpkin, watermelon, potato, carrot and tomato on farmland; rice in shallow water. Peas keep producing when picked, peanuts flower then bear at the base, blueberry bushes re-berry, and apple and orange saplings grow into fruit trees whose canopies fruit again and again. Wild fruit trees hide among the forest oaks.
-- **A living body** — hearts and blood, hunger, thirst, stamina, greens, bladder, bowel, lungs/oxygen and germs: eat, drink (smelt a filled bottle to make it safe), and watch the bars.
+- **A living body** — hearts and blood, hunger, thirst, stamina, greens, lungs/oxygen and germs: eat, drink (smelt a filled bottle to make it safe), and watch the bars.
 - **A 10-stage heart & the ECG Monitor** — shock, lightning, a gut infection or a weak heart can tip your heart into a rhythm disorder: tachycardia → bigeminy → atrial flutter → AFib → AV fusion → ventricular tachycardia → VFib → unstable VT → PEA → flatline. Rest, a Medkit, a bed or the ECG Monitor (right-click to read your heart, stand still to stabilize) can bring it back. The monitor draws the ECG-sandbox waveform engine: real P-QRS-T complexes and 13 rhythms, from sinus and bradycardia to coarse and fine VFib and asystole.
 - **Creative mode** — M: no mob damage, 1e39 of everything.
 
