@@ -51,3 +51,13 @@ python3 make-standalone.py
 - `lib/three.min.js` — Three.js UMD build, vendored.
 - `make-standalone.py` — builds `voxel-sandbox.html` (index.html with Three.js inlined).
 - `notes.html` — the notes & controls page (the game's long title-screen text lives here).
+
+## Entry gate
+
+The page opens with the same one-time entry gate as the hub (brandonzjg-ctrl.github.io): player
+name, birthdate, parent/guardian's Gmail when under 13, Valley Policies tick, then a 6-digit seal
+code shown on the slip. The card is stored in `localStorage` `sandbox-hub-card-v1`, shared with the
+hub and the other sandboxes on GitHub Pages, so entering on any one of them signs you in
+everywhere and the browser remembers you. `window.__gate.status()` → `'passed' | 'pending'`,
+`window.__gate.state()`, `window.__gatePass()` hook. The `<!-- sandbox-gate:start -->` block sits
+right after `<meta charset>` and blocks the game's keys while it is up.

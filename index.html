@@ -1,7 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8"/>
+<!-- sandbox-gate:start (one-time entry shared with the hub at brandonzjg-ctrl.github.io — keep this block identical in every sandbox) -->
+<script id="sandboxGate">
+(function () {
+  if (window.__sandboxGateLoaded) return; window.__sandboxGateLoaded = true;
+  var KEY = 'sandbox-hub-card-v1', POLICY_V = 1, TRIES = 3;
+  var store = load(), current = null, verifyAcct = null, vcode = '', vExp = 0, vTries = 0, openFlag = true, root = null;
+  function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || '{}'); d.accounts = d.accounts || {}; d.session = d.session || null; return d; } catch (e) { return { accounts: {}, session: null }; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function keyOf(n) { return String(n || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+  function newCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
+  var GMAIL = /^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\.com$/i;
+  function ageFrom(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], b = new Date(y, mo - 1, d);
+    if (b.getFullYear() !== y || b.getMonth() !== mo - 1 || b.getDate() !== d) return null;
+    var now = new Date(), age = now.getFullYear() - y, dm = now.getMonth() + 1 - mo;
+    if (dm < 0 || (dm === 0 && now.getDate() < d)) age--;
+    return (age < 0 || age > 120) ? null : age;
+  }
+  function expose() {
+    window.__gate = {
+      status: function () { return openFlag ? 'pending' : 'passed'; },
+      state: function () { return { status: openFlag ? 'pending' : 'passed', name: current ? current.name : null, policy: current ? current.policyV : null, accounts: Object.keys(store.accounts), verifyCode: vcode || null, verifyTries: vTries, birth: current ? current.birth || null : null, age: current && current.ageAtEntry != null ? current.ageAtEntry : null, parent: current ? current.parent || null : null }; },
+      cards: function () { return Object.keys(store.accounts).map(function (k) { var a = store.accounts[k]; return { name: a.name, verified: !!a.verified, birth: a.birth || null, age: a.ageAtEntry == null ? null : a.ageAtEntry, parent: a.parent || null }; }); }
+    };
+  }
+  /* already entered on the hub or another sandbox? same origin on GitHub Pages, so the card is shared */
+  if (store.session && store.accounts[store.session] && store.accounts[store.session].verified) {
+    current = store.accounts[store.session];
+    if (current.policyV === POLICY_V) { openFlag = false; expose(); return; }
+  }
+  /* registered before any game script runs: the game must not hear keys while the gate is up */
+  function block(e) { if (openFlag) { e.stopPropagation(); e.stopImmediatePropagation(); if (e.type === 'keydown' && e.key === 'Escape') e.preventDefault(); } }
+  ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, block, true); });
+  var CSS = ''
+    + '.sgate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,9,6,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef0e3}'
+    + '.sgate *{box-sizing:border-box}'
+    + '.sgate .sh{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:#181a14;border:1px solid #3a3e32;border-radius:16px;padding:22px 22px 16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}'
+    + '.sgate .mk{margin:0 0 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;color:#9aa18d}'
+    + '.sgate h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;font-size:25px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;color:#eef0e3}'
+    + '.sgate .sub{margin:0 0 12px;color:#9aa18d;font-size:13px}'
+    + '.sgate label{display:block;margin:0 0 9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;color:#9aa18d}'
+    + '.sgate input[type=text],.sgate input[type=email],.sgate input[type=date],.sgate input:not([type]){display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:#eef0e3;background:#12140f;border:1px solid #3a3e32;border-radius:9px;padding:9px 11px;outline:none;letter-spacing:normal;color-scheme:dark}'
+    + '.sgate input:focus{border-color:#3dff9e}'
+    + '.sgate input::placeholder{color:#6c7361}'
+    + '.sgate .hint{margin:-4px 0 9px;color:#6c7361;font-size:11.5px;line-height:1.45}'
+    + '.sgate .opt{color:#6c7361;font-weight:400}'
+    + '.sgate label.need .opt{color:#e0a458}'
+    + '.sgate label.chk{display:flex;align-items:flex-start;gap:8px;font-family:inherit;font-size:13px;color:#9aa18d;letter-spacing:0;margin:10px 0 6px}'
+    + '.sgate label.chk input{margin-top:3px;accent-color:#3dff9e}'
+    + '.sgate label.chk a,.sgate a.lk{color:#eef0e3;text-decoration:underline;text-underline-offset:2px;cursor:pointer}'
+    + '.sgate .err{margin:4px 0 8px;min-height:1.1em;color:#ff8f7a;font-size:12.5px}'
+    + '.sgate .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}'
+    + '.sgate button.go{appearance:none;cursor:pointer;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:#10130c;background:#3dff9e;border:0;border-radius:999px;padding:10px 18px;min-height:40px}'
+    + '.sgate button.go:hover{background:#7dffc2}'
+    + '.sgate button.ghost{appearance:none;cursor:pointer;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.03em;color:#9aa18d;background:transparent;border:1px solid #3a3e32;border-radius:999px;padding:10px 16px;min-height:40px}'
+    + '.sgate button.ghost:hover{color:#eef0e3}'
+    + '.sgate .slip{margin:4px 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:.22em;color:#10130c;background:#e0a458;border-radius:10px;padding:10px 14px;text-align:center;-webkit-user-select:all;user-select:all}'
+    + '.sgate .tiny{margin:8px 0 0;color:#6c7361;font-size:11.5px;line-height:1.5}'
+    + '.sgate .lead{margin:0 0 10px;color:#eef0e3;font-size:14px}'
+    + '.sgate .pol{margin:8px 0 6px;padding-left:20px;display:grid;gap:8px;font-size:13px;color:#9aa18d;line-height:1.5}'
+    + '.sgate .pol b{color:#eef0e3}'
+    + '.sgate .polwrap{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;background:rgba(6,7,5,.96);overflow:auto;padding:16px}'
+    + '.sgate .polbox{width:min(520px,100%);background:#181a14;border:1px solid #3a3e32;border-radius:16px;padding:22px 22px 16px}'
+    + '.sgate .foot{margin:10px 0 0;color:#6c7361;font-size:11px;line-height:1.45}'
+    + '@media (max-height:640px){.sgate .sh{padding:14px 16px 12px}.sgate h2{font-size:21px}.sgate .hint{display:none}.sgate label{margin-bottom:5px}.sgate input[type=text],.sgate input[type=email],.sgate input[type=date],.sgate input:not([type]){padding:7px 9px}.sgate .err{margin:2px 0 6px}}';
+  function $(id) { return root.querySelector('#' + id); }
+  function show(view) { $('sgForm').hidden = view !== 'form'; $('sgVer').hidden = view !== 'ver'; $('sgAccept').hidden = view !== 'accept'; }
+  function openPol(open) { $('sgPol').hidden = !open; }
+  function startVerify(acct) {
+    verifyAcct = acct; vcode = newCode(); vExp = Date.now() + 10 * 60000; vTries = 0;
+    $('sgSlip').textContent = vcode; $('sgVerName').textContent = acct.name; $('sgCode').value = ''; $('sgVerErr').textContent = '';
+    show('ver'); setTimeout(function () { $('sgCode').focus(); }, 30);
+  }
+  function pass(acct) {
+    current = acct; store.session = keyOf(acct.name); save(); openFlag = false;
+    if (root && root.parentNode) root.parentNode.removeChild(root);
+    var s = document.getElementById('sandboxGateCss'); if (s) s.disabled = true;
+    expose(); if (typeof window.__gatePass === 'function') { try { window.__gatePass(); } catch (e) {} }
+  }
+  function boot() {
+    var st = document.createElement('style'); st.id = 'sandboxGateCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st);
+    root = document.createElement('div'); root.className = 'sgate'; root.id = 'sgate'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'sgTitle');
+    root.innerHTML = ''
+      + '<div class="sh">'
+      + '  <p class="mk">SANDBOXES · ONE-TIME ENTRY</p>'
+      + '  <h2 id="sgTitle">Enter to play</h2>'
+      + '  <p class="sub" id="sgSub">One time, no password: pick a player name and pass a quick browser check. This browser remembers you from then on.</p>'
+      + '  <form id="sgForm" novalidate>'
+      + '    <label>Player name<input id="sgName" autocomplete="nickname" maxlength="16" placeholder="2–16 letters, digits, _ or -"></label>'
+      + '    <label>Birthdate<input id="sgBirth" type="date" min="1900-01-01" autocomplete="bday"></label>'
+      + '    <p class="hint" id="sgHint">Your birthdate stays in this browser. Under 13? A parent or guardian\'s Gmail is needed too.</p>'
+      + '    <label id="sgParentRow"><span>Parent\'s Gmail</span> <span class="opt" id="sgParentNote">(needed if you are under 13)</span><input id="sgParent" type="email" inputmode="email" autocomplete="off" maxlength="80" placeholder="parent@gmail.com"></label>'
+      + '    <label class="chk"><input type="checkbox" id="sgAgree"><span>I agree to the <a class="lk" id="sgPolLink">Valley Policies</a> (v1) — and if I am under 13, my parent or guardian agrees for me.</span></label>'
+      + '    <p class="err" id="sgErr"></p>'
+      + '    <button class="go" type="submit">Enter</button>'
+      + '  </form>'
+      + '  <form id="sgVer" novalidate hidden>'
+      + '    <p class="lead">A sealed slip slides under the door with a <b>6-digit seal code</b>:</p>'
+      + '    <div class="slip" id="sgSlip">······</div>'
+      + '    <p class="tiny">No mail server here, so the code is shown right here. Type it to verify <b id="sgVerName">your card</b>. It expires in 10 minutes; three wrong tries and you ask for a new one.</p>'
+      + '    <label style="margin-top:10px">Seal code<input id="sgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits"></label>'
+      + '    <p class="err" id="sgVerErr"></p>'
+      + '    <div class="row"><button class="go" type="submit">Verify</button><button class="ghost" type="button" id="sgNew">New code</button></div>'
+      + '  </form>'
+      + '  <div id="sgAccept" hidden>'
+      + '    <p class="lead">The Valley Policies were updated. Read the six rules and accept them to keep playing.</p>'
+      + '    <div class="row"><button class="go" type="button" id="sgAcceptBtn">I have read and agree — v1</button><button class="ghost" type="button" id="sgReadBtn">Read the policies</button></div>'
+      + '  </div>'
+      + '  <p class="foot">Same player card as the hub at brandonzjg-ctrl.github.io — this browser remembers you, so you only do this once.</p>'
+      + '  <div class="polwrap" id="sgPol" hidden><div class="polbox">'
+      + '    <p class="mk">VALLEY POLICIES · v1</p><h2>Six small rules for the sandboxes</h2>'
+      + '    <ol class="pol">'
+      + '      <li><b>Be kind.</b> No harassment, hate, threats or spam — in shared rooms, in chat, or in a player name.</li>'
+      + '      <li><b>One player, one card.</b> Don\'t impersonate anyone or make a card in someone else\'s name.</li>'
+      + '      <li><b>Play fair.</b> No bots, scripts or exploits in the shared worlds. Found a bug? Tell us instead of using it.</li>'
+      + '      <li><b>One browser, one card.</b> There are no passwords here — the hub remembers you on this device. Your name, birthdate and (if you are under 13) a parent\'s Gmail stay in this browser only, are never sent anywhere, and clearing site data forgets the card.</li>'
+      + '      <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. <b>Under 13?</b> Enter with a parent or guardian\'s Gmail address — that is their consent for you to play.</li>'
+      + '      <li><b>The worlds are shared.</b> Don\'t wreck other players\' builds, villages or rooms — and don\'t undo their work while they watch.</li>'
+      + '    </ol>'
+      + '    <p class="tiny">These rules cover the hub page and every sandbox reached from it (ECG, Voxel, Ancient Life, Sheet Music). Breaking them can get a player card removed from a room. Last updated 31 Dec 2026.</p>'
+      + '    <div class="row" style="margin-top:10px"><button class="ghost" type="button" id="sgPolClose">Close</button></div>'
+      + '  </div></div>'
+      + '</div>';
+    document.body.appendChild(root);
+    $('sgPolLink').addEventListener('click', function (e) { e.preventDefault(); openPol(true); });
+    $('sgReadBtn').addEventListener('click', function () { openPol(true); });
+    $('sgPolClose').addEventListener('click', function () { openPol(false); });
+    $('sgBirth').addEventListener('input', function () {
+      var a = ageFrom($('sgBirth').value);
+      $('sgParentRow').classList.toggle('need', a !== null && a < 13);
+      $('sgParentNote').textContent = a === null ? '(needed if you are under 13)' : a < 13 ? '(required — you are ' + a + ')' : '(not needed — you are ' + a + ')';
+    });
+    $('sgForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nm = $('sgName').value.trim(), err = $('sgErr');
+      if (!/^[A-Za-z0-9][A-Za-z0-9 _-]{1,15}$/.test(nm)) { err.textContent = 'Player name: 2–16 letters, digits, spaces, _ or - (start with a letter or digit).'; return; }
+      var existing = store.accounts[keyOf(nm)];
+      if (existing && existing.verified) {
+        if (existing.policyV !== POLICY_V) { current = existing; show('accept'); return; }
+        pass(existing); return;
+      }
+      if (existing && !existing.verified) { startVerify(existing); return; }
+      if (!$('sgAgree').checked) { err.textContent = 'Tick the box to accept the Valley Policies first.'; return; }
+      var birth = $('sgBirth').value, age = ageFrom(birth);
+      if (age === null) { err.textContent = 'Add your birthdate to continue.'; return; }
+      var parent = $('sgParent').value.trim();
+      if (age < 13) {
+        if (!parent) { err.textContent = 'Under 13: add a parent or guardian\'s Gmail address so they can consent.'; return; }
+        if (!GMAIL.test(parent)) { err.textContent = 'A parent\'s Gmail address must end in @gmail.com — check it and try again.'; return; }
+      } else if (parent && !GMAIL.test(parent)) { err.textContent = 'A parent\'s Gmail address must end in @gmail.com (leave it blank if you are 13 or older).'; return; }
+      var acct = { name: nm, verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now(), birth: birth, ageAtEntry: age, parent: parent || null };
+      store.accounts[keyOf(nm)] = acct; save();
+      startVerify(acct);
+    });
+    $('sgNew').addEventListener('click', function () {
+      if (!verifyAcct) return; vcode = newCode(); vExp = Date.now() + 10 * 60000; vTries = 0; $('sgSlip').textContent = vcode; $('sgVerErr').textContent = ''; $('sgCode').focus();
+    });
+    $('sgVer').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!verifyAcct) { show('form'); return; }
+      var err = $('sgVerErr'), val = $('sgCode').value.trim();
+      if (!vcode) { err.textContent = 'That slip is void — press “New code”.'; return; }
+      if (Date.now() > vExp) { vcode = ''; err.textContent = 'That code expired — press “New code”.'; return; }
+      if (!/^\d{6}$/.test(val)) { err.textContent = 'The seal code is six digits.'; return; }
+      if (val !== vcode) {
+        vTries++;
+        if (vTries >= TRIES) { vcode = ''; err.textContent = 'Three wrong tries — press “New code” for a fresh slip.'; }
+        else err.textContent = 'Wrong code — ' + (TRIES - vTries) + ' ' + (TRIES - vTries === 1 ? 'try' : 'tries') + ' left.';
+        return;
+      }
+      verifyAcct.verified = true; save(); vcode = ''; var acct = verifyAcct; verifyAcct = null; pass(acct);
+    });
+    $('sgAcceptBtn').addEventListener('click', function () {
+      if (!current) return; current.policyV = POLICY_V; current.policyAt = Date.now(); save(); pass(current);
+    });
+    if (store.session && store.accounts[store.session] && store.accounts[store.session].verified) { current = store.accounts[store.session]; show('accept'); }
+    else show('form');
+    setTimeout(function () { if (!$('sgForm').hidden) $('sgName').focus(); }, 40);
+  }
+  expose();
+  if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+<!-- sandbox-gate:end -->
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Minecraft</title>
 <style>
@@ -6109,5 +6297,6 @@ window.__vox = {
   },
 };
 </script>
+
 </body>
 </html>
