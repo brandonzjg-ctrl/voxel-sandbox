@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel Sandbox — Notes &amp; Controls</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b1016;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dbe4f0;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1100px 560px at 50% -150px,rgba(60,110,170,.28),transparent 70%),#0b1016;padding:28px 18px 60px}
+.wrap{max-width:880px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.backbtn{display:inline-block;background:linear-gradient(180deg,#9fd0ff,#6da8e0);color:#08121f;text-decoration:none;border:none;border-radius:11px;padding:10px 18px;font-size:13.5px;font-weight:700;letter-spacing:.2px}
+.backbtn:hover{filter:brightness(1.08)}
+.eyebrow{font-size:10.5px;letter-spacing:.26em;color:#7fb6e8;text-transform:uppercase;margin-bottom:6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:44px;letter-spacing:.16em;margin:0 0 6px;color:#eaf4ff;font-weight:700;text-shadow:0 0 30px rgba(120,180,240,.25)}
+.sub{font-size:14px;color:#9fb1c6;margin:0 0 22px;line-height:1.55}
+.card{background:linear-gradient(180deg,rgba(18,26,38,.97),rgba(12,17,26,.97));border:1px solid rgba(140,190,240,.22);border-radius:18px;padding:22px 26px;margin:0 0 18px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:0 0 10px;color:#eaf4ff;letter-spacing:.04em}
+h3{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#9cc4ee;margin:16px 0 6px}
+p,li{font-size:13.5px;line-height:1.65;color:#c9d6e6}
+p{margin:0 0 10px}
+ul{margin:0 0 8px;padding-left:18px}
+li{margin:3px 0}
+li b,p b{color:#eef6ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;line-height:1.5;align-items:baseline}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:6px;background:#cfe6ff;color:#0b1726;font-weight:700;font-size:11.5px;font-family:inherit;letter-spacing:.03em}
+.foot{font-size:12px;color:#8698ac;text-align:center;margin-top:26px}
+.dot{color:#7fb6e8}
+@media (max-width:680px){ .grid2{grid-template-columns:1fr} h1{font-size:32px} .card{padding:18px 16px} .wrap h1{letter-spacing:.1em} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Voxel Sandbox · field notes</div>
+      <h1>NOTES &amp; CONTROLS</h1>
+    </div>
+    <a class="backbtn" href="index.html" onclick="if(history.length>1){history.back();return false;}">← Back to the game</a>
+  </div>
+
+  <p class="sub">An endless voxel world that keeps generating as you fly — mine, craft, build, farm, and keep your heart beating. Everything that used to crowd the title screen lives here.</p>
+  <p class="sub" style="margin-top:-8px">Play or share, short link: <a href="https://is.gd/voxelsandbox" target="_blank" rel="noopener" style="color:#9fd0ff">is.gd/voxelsandbox</a> · <a href="https://brandonzjg-ctrl.github.io/voxel-sandbox/" target="_blank" rel="noopener" style="color:#9fd0ff">GitHub Pages</a></p>
+
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="keys">
+      <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>move · mouse to look</span>
+      <span><kbd>Space</kbd> / <kbd>Shift</kbd></span><span>fly up / down</span>
+      <span><kbd>R</kbd></span><span>boost — faster, burns stamina and makes you hungrier</span>
+      <span><kbd>E</kbd> or <kbd>I</kbd></span><span>inventory, crafting (3×3 grid) and the paper-doll — <kbd>Esc</kbd> closes</span>
+      <span>Left click</span><span>mine / attack (hold) · break a block</span>
+      <span>Right click</span><span>place a block · use an item (eat, drink, till, plant, shear, sleep, trade)</span>
+      <span><kbd>1</kbd>–<kbd>9</kbd> / wheel</span><span>select a hotbar slot</span>
+      <span><kbd>V</kbd></span><span>third-person view of your own figure</span>
+      <span><kbd>F</kbd></span><span>fullscreen</span>
+      <span><kbd>M</kbd></span><span>Creative mode on / off</span>
+      <span><kbd>H</kbd></span><span>toggle the in-game help panel</span>
+      <span><kbd>Esc</kbd></span><span>release the mouse</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The world</h2>
+    <p>Rivers, lakes, mountains, caves, forests, beaches and villages — an infinite world that keeps generating as you fly. Break blocks, build things, craft tools — then dig for coal, iron, diamond, emerald and netherite ore, fire up a furnace to smelt iron and netherite ingots, and forge iron, diamond or netherite gear. Store loot in chests.</p>
+  </div>
+
+  <div class="card">
+    <h2>Night, beds and the Cleanup Crew</h2>
+    <p>Survive the night: monsters and exploding creepers roam after dark. Craft shears, shear a sheep for wool without hurting it, then build a bed from three wool and three planks and sleep through the night to set your respawn point.</p>
+    <p>After dark the <b>Cleanup Crew</b> (the night mobs) hunts villagers as well as you — craft torches (coal over a stick) and place them: the Cleanup Crew will not spawn near a torch.</p>
+  </div>
+
+  <div class="card">
+    <h2>Farming &amp; growing</h2>
+    <p>Till dirt with a hoe and farm crops: wheat, radish, pumpkin, watermelon, potato, carrot and tomato on farmland — and rice in shallow water.</p>
+    <p><b>Advance growing:</b> peas climb and keep producing when picked, peanuts flower then bear at the base, blueberry bushes re-berry after every picking, and apple and orange saplings grow into real fruit trees whose canopies fruit again and again — wild fruit trees hide among the forest oaks.</p>
+    <p><b>Mushrooms:</b> when it rains, wild mushrooms — pine mushrooms, toadstools, porcini, chanterelles and morels — sprout across the forest floor and wither away after a few days.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your body</h2>
+    <p>Keep an eye on your body: the bars above your hearts track <b>hunger, thirst, stamina and greens</b> (🥬 — vegetables). Eat crops to stay fed, right-click with an empty hand while standing in water to drink, and remember that boosting (<kbd>R</kbd>) burns stamina and makes you hungrier.</p>
+    <p>An empty stomach or a dry throat slowly costs health, and can even upset your heart — as can near-drowning, a nasty gut infection, boosting until your stamina runs out, a heavy blow to the chest, or having too little blood.</p>
+    <p><b>Blood:</b> your wounds keep bleeding for a while and blood refills only slowly, so with too little of it your heart races to compensate and severe blood loss can tip it into failure.</p>
+    <p><b>Lungs:</b> you breathe automatically and their rate follows your heart — slower asleep, faster when you run or sprint (watch the 🫁 breaths/min beside the heart rate). Your head underwater holds its breath, draining the 🫁 oxygen bar in about 30 s before you drown.</p>
+  </div>
+
+  <div class="card">
+    <h2>Lightning, the heart and the ECG Monitor</h2>
+    <p>Rain brings lightning: standing out in the open during a storm risks an electric shock, which can throw your heart into a rhythm disorder that deteriorates through ten stages — tachycardia (2× speed), bigeminy, atrial flutter, AFib, AV fusion (the atria and ventricles contract at the same instant, so the QRS swallows the P and T waves), ventricular tachycardia, then VFib, unstable VT and PEA toward the flatline.</p>
+    <ul>
+      <li><b>Stages 1–2</b> can be rested off (stand still 8 s, or stabilize with an ECG in 6 s).</li>
+      <li><b>Stages 3–6</b> need a Medkit or a bed (VT sometimes recovers on its own after 30 s).</li>
+      <li><b>Stage 7</b> — you collapse unconscious and nothing can save you.</li>
+    </ul>
+    <p>The higher you are above the plains, the likelier a bolt is to pick you, and wearing iron draws it more — but a full iron set (helmet, chestplate, leggings, boots) reflects bolts back entirely, and each worn piece softens hits by 1. Every metal thing you carry — iron or netherite ore, ingots, tools, shears — draws the bolt a little more: +5% per item, up to ×3.</p>
+    <p>Craft an <b>ECG Monitor</b> (4 iron ingots + 1 stick): right-click it to read your heart's rhythm on screen, and stand still with it out to stabilize an irregular rhythm. Stand still for a few seconds to rest off an irregular rhythm, craft a <b>Medkit</b> (wool + iron ingot) and right-click it, or sleep in a bed to fix your heart.</p>
+  </div>
+
+  <div class="card">
+    <h2>Villages, trade and the villagers' own bodies</h2>
+    <p>Villages are alive: each has four named villagers with jobs and personalities who craft goods you can ask for — right-click one with an empty hand to open their trade stall (the Farmer sells wheat, the Blacksmith iron and coal, the Mason buys stone…).</p>
+    <p>Villagers live by the same body rules: they get hungry and thirsty, their heart rate and breathing rise when they work, run or panic, and a lightning shock can throw their heart into the same rhythm disorders.</p>
+  </div>
+
+  <div class="card">
+    <h2>Water &amp; bacteria</h2>
+    <p>Lake and river water is untreated — drinking it straight (or from a bottle filled there) can give you gut bacteria (🦠): your appetite drops and a heavy dose makes you vomit.</p>
+    <p>To make it safe: smelt <b>Sand</b> into <b>Glass</b>, craft an <b>Empty Bottle</b>, fill it at the water, then smelt the <b>Water Bottle</b> in a furnace for <b>Clean Water</b> that is always safe.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pants, the third-person view and Creative</h2>
+    <p>Craft pants from seven wool and right-click to wear them — press <kbd>V</kbd> for a third-person view of your own figure (it shows your pants and any iron armour), and the inventory (<kbd>E</kbd>) has a paper-doll of what you are wearing.</p>
+    <p>Press <kbd>M</kbd> (or the button on the title screen) for Creative mode: no mob can damage you, and every item exists at 1e39 — hunger, lightning and the heart still apply.</p>
+  </div>
+
+  <div class="card">
+    <h2>Mobs, up close</h2>
+    <p>Every mob is more alive: hit one and a health bar appears over its head; villagers wear their trade's gear and a floating name tag, animals have hooves and wagging tails, skeletons carry quivers and pull their bowstrings, zombies chomp their jaws, a fusing creeper flashes white-hot — and they all blink, bob, glance at you and cast soft shadows.</p>
+  </div>
+
+  <div class="foot">Voxel Sandbox — single-file Three.js world · <span class="dot">●</span> notes &amp; controls</div>
+</div>
+</body>
+</html>

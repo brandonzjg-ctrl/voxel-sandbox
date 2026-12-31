@@ -6,6 +6,7 @@ A Minecraft-style voxel world in a single HTML file. Three.js is vendored in `li
 
 - Open `index.html` directly, or serve the folder: `python3 -m http.server 57700` → http://127.0.0.1:57700/
 - Click **Click to play**, press **H** for the in-game help, **F** for fullscreen.
+- The full notes — the world, your body, the heart and the ECG Monitor, lightning, villagers, water and growing — live in `notes.html`, linked from the title screen (**Notes & controls →**) and from the in-game help panel.
 
 ## Controls
 
@@ -49,3 +50,4 @@ python3 make-standalone.py
 - `index.html` — the whole game (HTML + CSS + JS) + `lib/three.min.js`.
 - `lib/three.min.js` — Three.js UMD build, vendored.
 - `make-standalone.py` — builds `voxel-sandbox.html` (index.html with Three.js inlined).
+- `notes.html` — the notes & controls page (the game's long title-screen text lives here).
